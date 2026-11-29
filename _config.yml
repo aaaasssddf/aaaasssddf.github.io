@@ -127,3 +127,9 @@ pandoc:
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# Avoid Windows reserved ports 3000/3001 for local BrowserSync.
+browsersync:
+  port: 43100
+  ui:
+    port: 43101
