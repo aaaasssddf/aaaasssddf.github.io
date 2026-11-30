@@ -10,6 +10,7 @@ tags:
   - 单周期CPU
 cover: "/assets/cover/5.png"
 excerpt: "搭建IM、PC、ADD4、NPC模块"
+order: 6
 ---
 # IM
 我是非常推荐从IM开始搭建一个CPU的，这是实现“取指”功能的开始。IM的核心是一个只读储存器（ROM）。一开始在ROM中存入所有需要执行的32位指令，然后每次执行的时候输入指令对应的地址，然后IM会输出对应的指令。
