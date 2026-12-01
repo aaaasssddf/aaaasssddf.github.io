@@ -9,6 +9,7 @@ tags:
   - 计硬
   - 单周期CPU
 cover: "/assets/cover/7.png"
+banner: "/assets/cover/7.png"
 order: 7
 ---
 # 写在前面
