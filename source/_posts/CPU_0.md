@@ -8,7 +8,9 @@ tags:
   - Logisim
   - 计硬
   - 单周期CPU
-cover: "/assets/cover/6.png"
+headimg: "/assets/cover/6.png"
+imgcover: true
+title_display: true
 excerpt: "开始搭建单周期CPU之前的前备知识"
 order: 5
 ---

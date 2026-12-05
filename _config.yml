@@ -5,10 +5,11 @@
 # Site
 title: Hexo
 subtitle: ''
-description: ''
+description: 计算机硬件基础、MIPS 汇编、单周期 CPU 搭建和算法学习笔记。
 keywords:
 author: aaaasssddf
-language: en
+language: zh-CN
+favicon: /assets/favicon.png
 timezone: ''
 
 # URL
@@ -109,7 +110,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: kratos-rebirth
+theme: volantis
 
 # Pandoc renders $...$ and $$...$$ to native MathML.
 # Keep existing line breaks, tables and headings without requiring blank lines.

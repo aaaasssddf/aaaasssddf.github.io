@@ -1,6 +1,9 @@
 ---
 title: 算法学习笔记:Warshall算法和Floyd算法
 date: 2026-11-18 16:59:43
+headimg: "/assets/cover/11.png"
+imgcover: true
+title_display: true
 categories:
   - 算法分析与设计
 tags:
@@ -17,6 +20,7 @@ toc:
   expand_all: true
   # 最大目录深度
   max_depth: 6
+excerpt: "图论中的Warshall和Flyod算法，解决传递闭包问题和多源最短路径问题"
 ---
 
 # Warshall（沃舍尔）算法

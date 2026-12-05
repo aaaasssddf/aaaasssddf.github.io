@@ -8,8 +8,11 @@ tags:
   - Logisim
   - 计硬
   - 单周期CPU
-cover: "/assets/cover/8.png"
+headimg: "/assets/cover/8.png"
+imgcover: true
+title_display: true
 order: 8
+excerpt: "搭建ALU、EXT、GRF和DM模块"
 ---
 # 写在前面
 好了，看到这里，相信你已经实现了CPU在一个周期内的取指和译码两个步骤了！别看单周期指令运行还有三个步骤没有实现，但其实胜利就在眼前了。本章，我们主要为CPU提供存储与运算功能。

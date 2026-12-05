@@ -8,12 +8,18 @@ importers:
 
   .:
     dependencies:
+      bluebird:
+        specifier: 3.7.2
+        version: 3.7.2
       hexo:
         specifier: ^8.0.0
         version: 8.1.2(chokidar@3.6.0)
       hexo-browsersync:
         specifier: ^0.3.0
         version: 0.3.0(debug@4.3.2(supports-color@7.2.0))(supports-color@7.2.0)
+      hexo-fs:
+        specifier: 5.0.1
+        version: 5.0.1
       hexo-generator-archive:
         specifier: ^2.0.0
         version: 2.0.0
@@ -47,18 +53,21 @@ importers:
       hexo-server:
         specifier: ^3.0.0
         version: 3.0.0(supports-color@7.2.0)
-      hexo-theme-kratos-rebirth:
-        specifier: 3.0.0-rc.0
-        version: 3.0.0-rc.0
       hexo-theme-landscape:
         specifier: ^1.0.0
         version: 1.1.0
+      hexo-theme-volantis:
+        specifier: ^6.8.3
+        version: 6.8.3(chokidar@3.6.0)(supports-color@7.2.0)
       hexo-util:
         specifier: 4.0.0
         version: 4.0.0
       marked:
         specifier: 15.0.4
         version: 15.0.4
+      stylus:
+        specifier: 0.62.0
+        version: 0.62.0(supports-color@7.2.0)
 
 packages:
 
@@ -895,6 +904,9 @@ packages:
     resolution: {integrity: sha512-KeM7mOCKWINGFAk1E+CkjMMgqFIv8oaRbGxR7ipkQAp44o4aopkVftma4sdIplOq9WQEWfVYDUK5gEv9J3nzUg==}
     engines: {node: '>=18'}
 
+  hexo-generator-json-content@4.2.3:
+    resolution: {integrity: sha512-XGqCaTUr6+X8Ty/YvRi+0eh0DJgHcp+lgBhn+Sgyh6ev40P0cwamwJyaZroTdHt8GPoBwbSGVu0H/CdzEf0lFA==}
+
   hexo-generator-sitemap@3.0.1:
     resolution: {integrity: sha512-n+0KLNmq6TLbiZPTQF6NY5MbEem/O+DFx0lgQZNQcU4tdjXIZRrQJs+KRKeT66NTkdlYTqb4WwCxswLqQz0crA==}
     engines: {node: '>=12.13.0'}
@@ -941,11 +953,11 @@ packages:
     resolution: {integrity: sha512-u4s0ty9Aew6jV+a9oMrXBwhrRpUQ0U8PWM/88a5aHgDru58VY81mVrxOFxs788NAsWQ8OvsJtF5m7mnXoRnSIA==}
     engines: {node: '>=12.13.0'}
 
-  hexo-theme-kratos-rebirth@3.0.0-rc.0:
-    resolution: {integrity: sha512-k61WYZoCImTKf8X6z48HYWlTAnSWlqKCFtu4ckaMBNgjMC/+NVccKhzary8shnmHkPcL+zxPiSEeCtDvdVuVmQ==}
-
   hexo-theme-landscape@1.1.0:
     resolution: {integrity: sha512-nszjixBEiEDZjf7glAGbHg0nKGHZdUDwzFVVdRDeu4FeHfGcY5CZNl9sF4vSligjnD8IwFXpDfx5E+GRmNKvWg==}
+
+  hexo-theme-volantis@6.8.3:
+    resolution: {integrity: sha512-5jDxqxPVMJz3b66Mlfyas3K4K9hHSp53CiFSb1RMMEAfb+UjMVv7qMgf/hM4DxZLSfWVoMuNKVJXVNKAgwkyAg==}
 
   hexo-util@0.6.3:
     resolution: {integrity: sha512-zPxaqCWZz3/25SAB4FlrRtWktJ+Pr+vBiv/nyHpXKgXPt1m70liViKlRwWLqDmRjJ72x6/k4qCEeXHajvcGHUw==}
@@ -1170,6 +1182,10 @@ packages:
 
   jstransformer@1.0.0:
     resolution: {integrity: sha512-C9YK3Rf8q6VAPDCCU9fnqo3mAfOH6vUGnMcP4AQAYIEpWtfGLpwOTmZ+igtdK5y+VvI2n3CyYSzy4Qh34eq24A==}
+
+  keyword-extractor@0.3.2:
+    resolution: {integrity: sha512-L4C4lAvXKtFi9h7kbbM7UDjnUBdFtAUeQQQJqWLiWdbSdhtBr9IEegQmTejUFpAACfZQyOnWGnxt1flcGHywMw==}
+    engines: {node: '>= 14'}
 
   kind-of@3.2.2:
     resolution: {integrity: sha512-NOW9QQXMoZGg/oqnVNoNTTIFEIid1627WCffUBJEdMxYApq7mNE7CpzucIPc+ZQg25Phej7IJSmX3hO+oblOtQ==}
@@ -3066,6 +3082,12 @@ snapshots:
     dependencies:
       hexo-pagination: 3.0.0
 
+  hexo-generator-json-content@4.2.3:
+    dependencies:
+      hexo-util: 4.0.0
+      keyword-extractor: 0.3.2
+      moment: 2.31.0
+
   hexo-generator-sitemap@3.0.1(chokidar@3.6.0):
     dependencies:
       hexo-util: 2.7.0
@@ -3127,9 +3149,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  hexo-theme-kratos-rebirth@3.0.0-rc.0: {}
-
   hexo-theme-landscape@1.1.0: {}
+
+  hexo-theme-volantis@6.8.3(chokidar@3.6.0)(supports-color@7.2.0):
+    dependencies:
+      hexo: 8.1.2(chokidar@3.6.0)
+      hexo-generator-json-content: 4.2.3
+      hexo-renderer-ejs: 2.0.0
+      hexo-renderer-stylus: 3.0.1(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - chokidar
+      - supports-color
 
   hexo-util@0.6.3:
     dependencies:
@@ -3438,6 +3468,8 @@ snapshots:
     dependencies:
       is-promise: 2.2.2
       promise: 7.3.1
+
+  keyword-extractor@0.3.2: {}
 
   kind-of@3.2.2:
     dependencies:

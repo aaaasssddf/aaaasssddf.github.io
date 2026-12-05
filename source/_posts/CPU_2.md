@@ -8,9 +8,12 @@ tags:
   - Logisim
   - 计硬
   - 单周期CPU
-cover: "/assets/cover/7.png"
+headimg: "/assets/cover/7.png"
+imgcover: true
+title_display: true
 banner: "/assets/cover/7.png"
 order: 7
+excerpt: "搭建控制器"
 ---
 # 写在前面
 我们在上一篇中已经完成了CPU的取指模块，CPU已经可以从`IM`中取出对应的指令，并且按顺序每个周期取出下一条指令，而且我们创建了`NPC`模块，用于在给出一些参数的时候计算出对应的分支地址/跳转地址。

@@ -8,8 +8,11 @@ tags:
   - Logisim
   - 计硬
   - 单周期CPU
-cover: "/assets/cover/5.png"
+headimg: "/assets/cover/9.png"
+imgcover: true
+title_display: true
 order: 9
+excerpt: "进行最后的接线与本地测试"
 ---
 # 写在前面
 到这里，我们已经完成了单周期CPU的所有基本模块，恭喜！但是要让它跑起来，我们还需要将各个模块连接起来。这件事看起来很简单，实际上我做的时候还是花了不少时间的（）。

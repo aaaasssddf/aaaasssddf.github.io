@@ -1,0 +1,74 @@
+# Volantis v6 的站点覆盖配置
+
+comments:
+  service: ''
+
+navbar:
+  logo: false
+  menu:
+    - name: 首页
+      icon: fa-solid fa-house
+      url: /
+    - name: 分类
+      icon: fa-solid fa-folder-open
+      url: /categories/
+    - name: 标签
+      icon: fa-solid fa-tags
+      url: /tags/
+    - name: 归档
+      icon: fa-solid fa-archive
+      url: /archives/
+  search: 搜索文章
+
+cover:
+  background: /assets/head.jpg
+  height_scheme: full
+  layout_scheme: dock
+  display:
+    home: true
+    archive: false
+    others: false
+  title: Hexo
+  subtitle: asdf的小站
+  features:
+    - name: 博客
+      icon: fa-solid fa-house
+      url: /
+    - name: 分类
+      icon: fa-solid fa-folder-open
+      url: /categories/
+    - name: 标签
+      icon: fa-solid fa-tags
+      url: /tags/
+    - name: 归档
+      icon: fa-solid fa-archive
+      url: /archives/
+
+sidebar:
+  widget_library:
+    blogger:
+      avatar: '/assets/logo.jpg'
+      shape: circle
+      url: /
+      title: aaaasssddf
+      social:
+        - icon: fab fa-github
+          url: https://github.com/aaaasssddf
+    toc:
+      min_depth: 1
+      max_depth: 6
+
+article:
+  body:
+    meta_library:
+      author:
+        avatar: '/assets/logo.jpg'
+        name: aaaasssddf
+        url: /
+
+site_footer:
+  layout: [social, info, copyright]
+  social:
+    - icon: fab fa-github
+      url: https://github.com/aaaasssddf/aaaasssddf.github.io
+  copyright: '© 2026 aaaasssddf'

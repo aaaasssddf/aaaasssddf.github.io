@@ -8,8 +8,10 @@ tags:
   - MIPS汇编
   - 计硬
 order: 3
-cover: "/assets/cover/3.png"
-excerpt: "以读取整数的 READI 宏为例，讲解 MARS 中宏的定义、参数替换和嵌套调用，并说明使用寄存器、标签和立即数作为参数时要注意什么。函数部分仍在更新。"
+headimg: "/assets/cover/3.png"
+imgcover: true
+title_display: true
+excerpt: "MIPS的宏、函数和递归"
 ---
 # 宏
 在编写MIPS的过程中，我们可能会觉得，某些非常简单的功需要反复写非常麻烦，搞不好还会把自己的思路扰乱。

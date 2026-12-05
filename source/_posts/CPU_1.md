@@ -8,7 +8,9 @@ tags:
   - Logisim
   - 计硬
   - 单周期CPU
-cover: "/assets/cover/5.png"
+headimg: "/assets/cover/5.png"
+imgcover: true
+title_display: true
 excerpt: "搭建IM、PC、ADD4、NPC模块"
 order: 6
 ---

@@ -15,8 +15,9 @@ hexo.extend.filter.register('template_locals', function (locals) {
   const index = posts.findIndex(post => post._id === page._id);
   if (index === -1) return locals;
 
-  // Kratos-Rebirth uses Hexo's prev for the right-hand “下一篇” link.
-  page.prev = posts[index + 1];
-  page.next = posts[index - 1];
+  // Kratos-Rebirth swaps Hexo's prev/next links in its article footer.
+  const reversed = hexo.config.theme === 'kratos-rebirth';
+  page.prev = posts[index + (reversed ? 1 : -1)];
+  page.next = posts[index + (reversed ? -1 : 1)];
   return locals;
 });

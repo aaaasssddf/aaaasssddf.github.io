@@ -1,7 +1,10 @@
 ---
-layout: posts
+layout: post
 title: 算法板子
 date: 2026-11-25 10:24:11
+headimg: "/assets/cover/10.png"
+imgcover: true
+title_display: true
 categories:
   - 算法分析与设计
 tags:
@@ -17,6 +20,7 @@ toc:
   expand_all: true
   # 最大目录深度
   max_depth: 6
+excerpt: "算法分析与设计板子合集"
 ---
 软院大二算法分析与设计板子合集，代码主要由ai整理生成。
 <!-- more -->
