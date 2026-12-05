@@ -96,12 +96,14 @@ struct Edge {
 };
 ```
 ### BFS
+
 | 参数 | 含义 |
 |---|---|
 | `start` | 搜索起点 |
 | `g` | 图的邻接表，`g[u]` 保存与 `u` 相邻的节点 |
 | `dist` | 保存从起点到各节点的最短距离 |
 | `parent` | 保存最短路径上各节点的前驱，用来恢复路径 |
+
 ```cpp
 void bfs(int start, const vector<vector<int>>& g,
          vector<int>& dist, vector<int>& parent)
@@ -133,6 +135,7 @@ void bfs(int start, const vector<vector<int>>& g,
 }
 ```
 ### DFS
+
 | 参数 | 含义 |
 |---|---|
 | `u` | 当前正在访问的节点 |
@@ -141,6 +144,7 @@ void bfs(int start, const vector<vector<int>>& g,
 | `discover` | 每个节点的发现时间 |
 | `finish` | 每个节点的完成时间 |
 | `timer` | 所有递归调用共用的时间计数器 |
+
 ```cpp
 void dfs(int u, const vector<vector<int>>& g,
          vector<int>& color,
@@ -162,12 +166,14 @@ void dfs(int u, const vector<vector<int>>& g,
 }
 ```
 ### 拓扑排序-Kahn算法
+
 | 参数 | 含义 |
 |---|---|
 | `g` | 有向图的邻接表，节点编号为 `1..n` |
 | `order` | 保存得到的拓扑序 |
 | 返回 `true` | 所有节点都成功排序，图中无环 |
 | 返回 `false` | 图中有环，`order` 不是完整拓扑序 |
+
 ```cpp
 bool topological_sort(const vector<vector<int>>& g,
                       vector<int>& order)
@@ -206,12 +212,14 @@ bool topological_sort(const vector<vector<int>>& g,
 }
 ```
 ### 非负权单源最短路-Dijkstra
+
 | 参数 | 含义 |
 |---|---|
 | `start` | 起点 |
 | `g` | 带权邻接表，节点编号为 `1..n` |
 | `dist[v]` | 起点到 `v` 的最短距离，`INF` 表示不可达 |
 | `parent[v]` | 最短路径上 `v` 的前一个节点 |
+
 ```cpp
 void dijkstra(int start, const WGraph& g,
               vector<ll>& dist, vector<int>& parent)
