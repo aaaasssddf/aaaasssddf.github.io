@@ -63,8 +63,8 @@ importers:
         specifier: 4.0.0
         version: 4.0.0
       marked:
-        specifier: 15.0.4
-        version: 15.0.4
+        specifier: 18.4.0
+        version: 18.4.0
       stylus:
         specifier: 0.62.0
         version: 0.62.0(supports-color@7.2.0)
@@ -1279,9 +1279,9 @@ packages:
     resolution: {integrity: sha512-ctGPIcuqsYoJ493sCtFK7H4UEgMWAUdXeBhPbdsg1W0LsV9yJELAHRsMmWfTgao6nH0/x5gf9FmsbxiXnrgaIQ==}
     hasBin: true
 
-  marked@15.0.4:
-    resolution: {integrity: sha512-TCHvDqmb3ZJ4PWG7VEGVgtefA5/euFmsIhxtD0XsBxI39gUSKL81mIRFdt0AiNQozUahd4ke98ZdirExd/vSEw==}
-    engines: {node: '>= 18'}
+  marked@18.4.0:
+    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -3545,7 +3545,7 @@ snapshots:
     dependencies:
       nopt: 2.1.2
 
-  marked@15.0.4: {}
+  marked@18.4.0: {}
 
   math-intrinsics@1.1.0: {}
 
