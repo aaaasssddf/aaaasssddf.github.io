@@ -1,0 +1,162 @@
+// Floating music player
+meting-js .aplayer.aplayer-fixed
+  --music-border: var(--text-a10)
+  left: 14px
+  right: auto
+  bottom: 14px
+  width: calc(100% - 28px)
+  max-width: 440px
+  background: transparent
+  color: var(--text-p1)
+
+  .aplayer-body
+    position: relative
+    bottom: auto
+    left: auto
+    right: auto
+    max-width: none
+    width: 100%
+    background: var(--card)
+    border: 1px solid var(--music-border)
+    border-radius: 14px
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12)
+    box-sizing: border-box
+
+  .aplayer-pic
+    border-radius: 10px
+    margin: 12px 0 12px 12px
+
+  .aplayer-info
+    height: auto
+    min-height: 90px
+    margin-left: 90px
+    padding: 12px 8px 10px 0
+    border: none
+    background: transparent !important
+
+    .aplayer-music
+      width: 100%
+      height: auto
+      margin: 0 0 10px
+      padding: 0
+      white-space: normal
+      overflow: visible
+      overflow-wrap: anywhere
+      line-height: 1.45
+
+      .aplayer-title
+        display: block
+        font-size: 14px
+        font-weight: 600
+        color: var(--text-p1)
+
+      .aplayer-author
+        display: block
+        font-size: 12px
+        margin-top: 3px
+        color: var(--text-p2)
+
+    .aplayer-controller
+      flex-wrap: wrap
+      align-items: center
+
+      .aplayer-bar-wrap
+        flex-grow: 0
+        flex-shrink: 0
+        flex-basis: 100%
+        width: 100%
+        margin: 0
+
+      .aplayer-time
+        position: static
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        justify-content: flex-end
+        gap: 3px
+        height: auto
+        width: 100%
+        padding: 0
+        color: var(--text-p2)
+
+        .aplayer-time-inner
+          margin-right: auto
+
+      .aplayer-icon-back, .aplayer-icon-play, .aplayer-icon-forward, .aplayer-icon-menu
+        position: static
+        width: 24px
+        height: 24px
+
+      .aplayer-icon svg path
+        fill: var(--text-p2)
+
+      .aplayer-icon:hover svg path
+        fill: var(--theme)
+
+  .aplayer-list
+    margin: 0 0 8px
+    border: 1px solid var(--music-border)
+    border-radius: 14px
+    background: var(--card)
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12)
+
+    &.aplayer-list-hide
+      margin-bottom: 0
+      border-width: 0
+
+    ol
+      max-height: unquote('min(320px, 42vh)') !important
+
+      li
+        display: grid
+        grid-template-columns: 24px minmax(0, 1fr)
+        gap: 3px 8px
+        height: auto
+        padding: 10px 14px
+        line-height: 1.5
+        border-color: var(--music-border)
+        white-space: normal
+        overflow-wrap: anywhere
+
+        .aplayer-list-index
+          grid-row: span 2
+          margin: 0
+          color: var(--text-p2)
+
+        .aplayer-list-title
+          color: var(--text-p1)
+          font-weight: 500
+
+        .aplayer-list-author
+          grid-column: 2
+          float: none
+          font-size: 12px
+          color: var(--text-p2)
+
+        &:hover, &.aplayer-list-light
+          background: var(--theme-a10)
+
+        .aplayer-list-cur
+          top: 10px
+          bottom: 10px
+          height: auto
+          border-radius: 0 4px 4px 0
+
+  // Keep the original compact cover and switcher when collapsed.
+  &.aplayer-narrow
+    width: 84px
+
+    .aplayer-body
+      width: 84px !important
+      height: 66px
+      left: 0 !important
+
+    .aplayer-pic
+      margin: 0
+      border-radius: 12px 0 0 12px
+
+    .aplayer-info
+      display: none !important
+
+    .aplayer-list
+      display: none !important
