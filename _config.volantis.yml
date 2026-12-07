@@ -72,3 +72,13 @@ site_footer:
     - icon: fab fa-github
       url: https://github.com/aaaasssddf/aaaasssddf.github.io
   copyright: '© 2026 aaaasssddf'
+
+plugins:
+  aplayer:
+    enable: true
+    source: meting
+    server: netease
+    type: playlist
+    id: '18679426427'
+    fixed: true
+    autoplay: false

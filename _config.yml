@@ -112,6 +112,11 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: volantis
 
+# Override Meting's playlist API before Volantis loads the player.
+import:
+  head_begin:
+    - '<script>window.meting_api = "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r";</script>'
+
 # Pandoc renders $...$ and $$...$$ to native MathML.
 # Keep existing line breaks, tables and headings without requiring blank lines.
 pandoc:
