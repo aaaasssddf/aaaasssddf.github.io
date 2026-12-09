@@ -608,3 +608,74 @@ i128 closest_pair(vector<Point> p)
     return solve(0, (int)p.size());
 }
 ```
+# FFT
+true表示正变换，false表示逆变换
+```cpp
+#include <cmath>
+#include <complex>
+#include <iomanip>
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+using cd = complex<double>;
+const double PI = acos(-1.0);
+
+void fft(vector<cd>& a, bool invert)
+{
+    int n = static_cast<int>(a.size());
+
+    // 位逆序重排
+    for (int i = 1, j = 0; i < n; i++)
+    {
+        int bit = n >> 1;
+
+        while (j & bit)
+        {
+            j ^= bit;
+            bit >>= 1;
+        }
+
+        j ^= bit;
+
+        if (i < j)
+            swap(a[i], a[j]);
+    }
+
+    // 逐层合并，区间长度为 2、4、8……
+    for (int len = 2; len <= n; len <<= 1)
+    {
+        double angle = 2.0 * PI / len;
+        if (!invert)
+            angle = -angle;
+
+        cd root(cos(angle), sin(angle));
+
+        for (int start = 0; start < n; start += len)
+        {
+            cd w(1.0, 0.0);
+
+            for (int j = 0; j < len / 2; j++)
+            {
+                cd u = a[start + j];
+                cd v = a[start + j + len / 2] * w;
+
+                // 蝶形操作
+                a[start + j] = u + v;
+                a[start + j + len / 2] = u - v;
+
+                w *= root;
+            }
+        }
+    }
+
+    // 逆变换需要除以 n
+    if (invert)
+    {
+        for (cd& x : a)
+            x /= n;
+    }
+}
+
+```
