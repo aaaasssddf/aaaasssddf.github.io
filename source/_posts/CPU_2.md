@@ -11,7 +11,6 @@ tags:
 headimg: "/assets/cover/7.png"
 imgcover: true
 title_display: true
-banner: "/assets/cover/7.png"
 order: 7
 excerpt: "搭建控制器"
 ---
