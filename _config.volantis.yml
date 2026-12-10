@@ -60,6 +60,7 @@ sidebar:
 
 article:
   body:
+    top_meta: [author, category, date, counter, wordcount]
     meta_library:
       author:
         avatar: '/assets/logo.jpg'
@@ -74,6 +75,8 @@ site_footer:
   copyright: '© 2026 aaaasssddf'
 
 plugins:
+  wordcount:
+    enable: true
   aplayer:
     enable: true
     source: meting
