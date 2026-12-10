@@ -66,8 +66,8 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       marked:
-        specifier: 15.0.4
-        version: 15.0.4
+        specifier: 18.4.0
+        version: 18.4.0
       stylus:
         specifier: 0.62.0
         version: 0.62.0(supports-color@7.2.0)
@@ -1189,8 +1189,8 @@ packages:
   jstransformer@1.0.0:
     resolution: {integrity: sha512-C9YK3Rf8q6VAPDCCU9fnqo3mAfOH6vUGnMcP4AQAYIEpWtfGLpwOTmZ+igtdK5y+VvI2n3CyYSzy4Qh34eq24A==}
 
-  keyword-extractor@0.3.4:
-    resolution: {integrity: sha512-YCzsAsABXIg7eLNiCgp5TsfToAmBAlL147TepmTPRHO9V3hK0SqTHWWKJRFwakTUFXu619EnEcaaPVjpr6qjQA==}
+  keyword-extractor@0.3.2:
+    resolution: {integrity: sha512-L4C4lAvXKtFi9h7kbbM7UDjnUBdFtAUeQQQJqWLiWdbSdhtBr9IEegQmTejUFpAACfZQyOnWGnxt1flcGHywMw==}
     engines: {node: '>= 14'}
 
   kind-of@3.2.2:
@@ -1285,9 +1285,9 @@ packages:
     resolution: {integrity: sha512-ctGPIcuqsYoJ493sCtFK7H4UEgMWAUdXeBhPbdsg1W0LsV9yJELAHRsMmWfTgao6nH0/x5gf9FmsbxiXnrgaIQ==}
     hasBin: true
 
-  marked@15.0.4:
-    resolution: {integrity: sha512-TCHvDqmb3ZJ4PWG7VEGVgtefA5/euFmsIhxtD0XsBxI39gUSKL81mIRFdt0AiNQozUahd4ke98ZdirExd/vSEw==}
-    engines: {node: '>= 18'}
+  marked@18.4.0:
+    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -3091,7 +3091,7 @@ snapshots:
   hexo-generator-json-content@4.2.3:
     dependencies:
       hexo-util: 4.0.0
-      keyword-extractor: 0.3.4
+      keyword-extractor: 0.3.2
       moment: 2.31.0
 
   hexo-generator-sitemap@3.0.1(chokidar@3.6.0):
@@ -3477,7 +3477,7 @@ snapshots:
       is-promise: 2.2.2
       promise: 7.3.1
 
-  keyword-extractor@0.3.4: {}
+  keyword-extractor@0.3.2: {}
 
   kind-of@3.2.2:
     dependencies:
@@ -3553,7 +3553,7 @@ snapshots:
     dependencies:
       nopt: 2.1.2
 
-  marked@15.0.4: {}
+  marked@18.4.0: {}
 
   math-intrinsics@1.1.0: {}
 
