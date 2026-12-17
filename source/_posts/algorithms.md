@@ -679,3 +679,174 @@ void fft(vector<cd>& a, bool invert)
 }
 
 ```
+# 字符串匹配
+## Rabin-Karp
+```
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> rabin_karp(const string& text, const string& pattern)
+{
+    const long long BASE = 31;
+    const long long MOD = 1'000'000'007;
+
+    int n = (int)text.size();
+    int m = (int)pattern.size();
+    vector<int> matches;
+
+    if (m == 0)
+    {
+        for (int i = 0; i <= n; i++)
+            matches.push_back(i);
+        return matches;
+    }
+
+    if (m > n)
+        return matches;
+
+    // BASE^(m-1) % MOD，用来移除窗口最左侧字符
+    long long highestPower = 1;
+    for (int i = 1; i < m; i++)
+        highestPower = highestPower * BASE % MOD;
+
+    long long patternHash = 0;
+    long long windowHash = 0;
+
+    // 初始化模式串和第一个窗口的哈希
+    for (int i = 0; i < m; i++)
+    {
+        int patternValue = (unsigned char)pattern[i] + 1;
+        int textValue = (unsigned char)text[i] + 1;
+
+        patternHash = (patternHash * BASE + patternValue) % MOD;
+        windowHash = (windowHash * BASE + textValue) % MOD;
+    }
+
+    for (int start = 0; start + m <= n; start++)
+    {
+        // 哈希相同只是候选匹配，逐字符确认以排除碰撞
+        if (patternHash == windowHash &&
+            text.compare(start, m, pattern) == 0)
+        {
+            matches.push_back(start);
+        }
+
+        if (start + m == n)
+            break;
+
+        int oldValue = (unsigned char)text[start] + 1;
+        int newValue = (unsigned char)text[start + m] + 1;
+
+        // 移除旧首字符，剩余部分左移一位，再加上新尾字符
+        windowHash =
+            (windowHash - oldValue * highestPower % MOD + MOD) % MOD;
+        windowHash = (windowHash * BASE + newValue) % MOD;
+    }
+
+    return matches;
+}
+```
+## 有限自动机
+```
+#include <bits/stdc++.h>
+using namespace std;
+
+class FiniteAutomatonMatcher
+{
+private:
+    static constexpr int SIGMA = 256;
+
+    string pattern;
+    vector<int> pi;
+    vector<array<int, SIGMA>> go;
+
+public:
+    explicit FiniteAutomatonMatcher(const string& p)
+        : pattern(p)
+    {
+        int m = (int)pattern.size();
+
+        if (m == 0)
+            return;
+
+        // 计算 KMP 前缀函数 pi
+        pi.assign(m, 0);
+
+        for (int i = 1; i < m; i++)
+        {
+            int matched = pi[i - 1];
+
+            // 当前字符不匹配时，沿 pi 回退
+            while (matched > 0 &&
+                   pattern[i] != pattern[matched])
+            {
+                matched = pi[matched - 1];
+            }
+
+            // 当前字符匹配，公共前后缀长度增加
+            if (pattern[i] == pattern[matched])
+                matched++;
+
+            pi[i] = matched;
+        }
+
+        // 状态 0..m，每个状态对 256 种字节都预先计算转移
+        go.resize(m + 1);
+
+        for (int state = 0; state < m; state++)
+        {
+            for (int c = 0; c < SIGMA; c++)
+            {
+                if ((unsigned char)pattern[state] == c)
+                {
+                    go[state][c] = state + 1;
+                }
+                else if (state == 0)
+                {
+                    go[state][c] = 0;
+                }
+                else
+                {
+                    // 复用更短前缀状态已经算好的转移
+                    go[state][c] = go[pi[state - 1]][c];
+                }
+            }
+        }
+
+        // 完整匹配后回退到最长真前缀状态
+        // 因此可以继续发现重叠匹配
+        for (int c = 0; c < SIGMA; c++)
+            go[m][c] = go[pi[m - 1]][c];
+    }
+
+    vector<int> search(const string& text) const
+    {
+        vector<int> matches;
+        int m = (int)pattern.size();
+
+        if (m == 0)
+        {
+            for (int i = 0; i <= (int)text.size(); i++)
+                matches.push_back(i);
+            return matches;
+        }
+
+        int state = 0;
+
+        for (int i = 0; i < (int)text.size(); i++)
+        {
+            unsigned char c = (unsigned char)text[i];
+
+            // 读取一个字符，状态直接查表更新
+            state = go[state][c];
+
+            if (state == m)
+            {
+                matches.push_back(i - m + 1);
+            }
+        }
+
+        return matches;
+    }
+};
+```
