@@ -1,5 +1,5 @@
 ---
-title: Cache模拟（2）：FIFO策略实现及连线
+title: Cache模拟（2）：FIFO策略实现及接线
 toc: true
 date: 2026-12-15 22:38:56
 categories:
@@ -107,3 +107,67 @@ WE_i = WriteHit_i | ( ReadMiss & ptr_i )
 我们知道，状态转移函数的输入是当前状态机的输入以及当前的状态。在本例子中，状态转移只与部分输入有关，即`Hit`、`Reset`、`Enable`和`MemRead`。但其实我们可以将输入进一步简化，首先由于题目对于`Reset`操作的要求是将`ptr`置为`0`，所以我们完全可以将`Reset`直接接到寄存器的`Reset`端口。另一方面，虽然`Hit`、`Enable`、`MemRead`都与状态输入有关，但是我们上面发现了，仅有`Enable & MemRead &（!Hit）`为`1`时会更新状态，所以我们可以仅将这个值作为输入，去写出状态转移函数以及状态转移表。
 **控制输出函数**：
 整个策略模块的控制输出与`Enable` 、`MemRead`、`MemWrite`、`Hit1~4`以及当前的状态有关。我们也同样有办法简化控制输出函数的输入，以减少写真值表的时间。
+
+# 接线
+完成了各个模块，我们接下来就将它们连在一起，实现Cache的功能。完成这一部分的同时需要理解各个接口的定义，以及读写操作的时缓存的行为。
+
+## 顶层模块的连接
+我们先从顶层开始：
+![](/assets/cache_2/20261218043925482.png)
+在一开始，顶层给了32位输入`MemData`和表示地址的32位输入`MemAddr`，以及读/写使能`MemRead`和`MemWrite`，还有老生常谈的`Clk`和`Reset`。输出方面，我们有32位`OutData`，表示读到的一个字，`All`和`Hit`是`Counter`提供的统计数据。除此之外，下面预置了一个`RAM`。
+
+首先我们的缓存一共有4个组，应该先放入4个`Cache Group`以及组选择`MuxGroup`，然后将4个`Cache Group`各自的输出接入`MuxForGroup`的四组输入。注意了这里每一个块内的第`1、2、3、4`个字必须按顺序接入。同时，我们将`Clk`和`Reset`接到`Cache Group`和`RAM`的对应端口。
+
+然后将各个`Cache Group`引出的`Hit`接入`MuxForGroup`，还记得吗，这个`Hit`表示的是组内4个块是否有块与目标的`Tag`相等，并不一定是真正的命中该组。真正意义上的“缓存命中”其实是`MuxForGroup`的输出`SelectedHit`。
+
+接着，我们再将所有肉眼可见的`MemRead/MemWrite`连接到对应的端口。
+
+现在应该左边的部分长这样（不看输出的话）：
+![](/assets/cache_2/20261218051401579.png)
+
+接下来我们来看一下编址方式：
+![](/assets/cache_2/20261218051622979.png)
+
+它们从左到右分别对应`Tag`、`MuxGroup` 、`MuxBlock`，具体的含义也已经写在这里了。我们用`Splitter`从`MemAddr`中将它们分离出来。
+
+下一步就简单了，连接所有`Tag`，然后`RAM`上的`MuxBlock`和`MuxGroup`也一样。而`MuxForGroup`上方的`GroupAddr`其实是组号，也就是`MuxGroup`。
+
+接下来，我们来解决一下4个`Cache Group`上`Enable`的问题(吐槽一下模板的命名太乱了！)。这个`Enable`的含义是什么呢？回想一下我们在上面搭建过的`FIFO Policy`模块，就用到了这个`Enable`信号。这个`Enable`其实指的是“该组被选中”。即`MemAddr`的`MuxGroup`等于该组组号。
+
+所以，在顶层模块，我们使用一个`Decoder`，将`MuxGroup`解码为`Enable1~4`。`MuxGroup`为`00~11`时分别对应了选中第`1~4`组。这四个标签接到四个块的`Enable`。
+![](/assets/cache_2/20261218053321035.png)
+
+然后处理写操作时的数据输入。
+我们知道，写操作时，如果需要更新缓存，则需要输入整块的数据，但是顶层模块的输入只有一个字的`MemData`，我们又知道，这个`RAM`模块具有写直达同周期拼块的特性，也就是说，我们给它输入地址以及一个字的数据，它会输出所在的那一整块的数据。所以，将`MemData`接入到`RAM`的输入`Data`，再将`RAM`的输出`RAM_1~4`接到每个块的输入`In1~4`才是正确的做法。
+
+好了，接下来该着手处理输出数据了。`MuxForGroup`的输出是一块4个`32位数据`，我们根据块内字偏移`MuxBlock`选择对应的字。
+![](/assets/cache_2/20261218060315594.png)
+
+最后处理一下关于计数器的连线：
+![](/assets/cache_2/20261218060806031.png)
+
+这里的`SelectedHit`才是缓存命中的真正标志，我们将其连至`Counter`的`Hit`里面。同时再用一条线将这个连到`RAM`的`Hit`输入。
+
+最后顶层大致如下：
+![](/assets/cache_2/20261218060948931.png)
+
+## 组内的连接
+组内的连接应该是相对简单的。我们先看看模板中的`Cache Group`。
+![](/assets/cache_2/20261218061329031.png)
+
+我们先让最早搭建的`TagCompare`发挥用处，该模块比对的是每个块的`Tag`与请求的`Tag`，输出的`BlockHit`信号连入`MuxForBlock`的`H1~4`，表示该组的`Tag`是否比对上。
+![](/assets/cache_2/20261218061715361.png)
+其中`valid1~4`连接自各块的输出。`BlockTag`和`RequestTag`要分别连到各`Block`的下方输出和上方输入。`RequestTag`是读取的地址或者要写入的地址，来自输入`Tag`。
+![](/assets/cache_2/20261218061837580.png)
+
+接下来处理`Enable1~4`。（我又要吐槽命名混乱的模板了）
+与组的`Enable`不同，这里的`Enable`其实是块的写使能。应该引自`Policy`模块。我们把封装好的`Policy`模块放上去：
+![](/assets/cache_2/20261218062035002.png)
+这里的`GroupHit`直接输出直顶层，表示“该组有某块的`Tag`比对上了”。
+
+输出口`WE1~4`连接4个块的`Enable`，就行了。
+
+看一下整体：
+![](/assets/cache_2/20261218062300360.png)
+
+连接完了这部分的电路，当前的`Cache`应该是可以工作了的。
