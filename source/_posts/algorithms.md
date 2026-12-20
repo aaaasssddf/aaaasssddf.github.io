@@ -9,6 +9,7 @@ categories:
   - 算法分析与设计
 tags:
   - 算法
+  - C++
 toc:
   # 是否启用目录
   enable: true

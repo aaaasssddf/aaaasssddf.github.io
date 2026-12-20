@@ -9,6 +9,7 @@ categories:
 tags:
   - 图论
   - 算法
+  - C++
 toc:
   # 是否启用目录
   enable: true
