@@ -25,7 +25,7 @@ vector<int> c(5, 7); // 5 个 int，全部初始化为 7
 ```
 二维：
 ```cpp
-vector a[5];  //第一维固定为5，第二维可变长。
+vector<int> a[5];  //第一维固定为5，第二维可变长。
 ```
 可以将容器里的类型设为vector以实现二维动态数组
 ```cpp
@@ -147,12 +147,12 @@ priority_queue<int, vector<int>, greater<int>> q;
 也可以自定义比较：
 ```cpp
 struct cmp {
-    bool operator(const int x, const int y){
+    bool operator()(const int x, const int y){
         return x > y;
     }
 }
 
-priority queue<int, vector<int>, cmp>;
+priority_queue<int, vector<int>, cmp> q;
 ```
 可以换为其它数据类型或结构体实现自定义排序。这里的`operator`与`sort`的`cmp`方向是相反的。
 ### 常用函数
